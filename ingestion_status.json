@@ -1,0 +1,15 @@
+{
+  "source_name": "Jobicy",
+  "source_url": "https://jobicy.com",
+  "status": "healthy",
+  "last_attempt": "2026-08-18T15:50:06Z",
+  "last_successful_sync": "2026-08-18T15:50:06Z",
+  "duration_ms": 1017,
+  "jobs_fetched": 3,
+  "jobs_new": 2,
+  "jobs_duplicates": 1,
+  "jobs_failed": 0,
+  "retry_count": 0,
+  "last_error": null,
+  "consecutive_failures": 0
+}

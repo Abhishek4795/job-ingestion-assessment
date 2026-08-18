@@ -1,0 +1,46 @@
+# Environment variables
+.env
+
+# Local editor / workspace artifacts
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.tsbuildinfo
+
+# Logs
+*.log
+job_scraper.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exclude specific files
+*.pdf
+cursor_prompt.md
+Nuno_Cv_Ing.pdf
+
+# Local Bot Memory (Keep this local only!)
+seen_jobs.json
+debug_*.png
+job_scraper.lock
+
+# Job history for dashboard (local)
+data/
+
+# Frontend
+web/node_modules/
+web/dist/
+
