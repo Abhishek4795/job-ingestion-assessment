@@ -4,6 +4,18 @@ set -eu
 SCRAPER_PID=""
 WEB_STATUS=0
 
+ASSESSMENT_MODE="${ASSESSMENT_MODE:-${JOB_SCRAPER_ASSESSMENT_MODE:-false}}"
+case "$ASSESSMENT_MODE" in
+  true|TRUE|1|yes|YES|on|ON) ASSESSMENT_MODE=true ;;
+  *) ASSESSMENT_MODE=false ;;
+esac
+
+RUN_SCRAPER="${RUN_SCRAPER:-false}"
+case "$RUN_SCRAPER" in
+  true|TRUE|1|yes|YES|on|ON) RUN_SCRAPER=true ;;
+  *) RUN_SCRAPER=false ;;
+esac
+
 cleanup() {
   status=$?
 
@@ -17,7 +29,8 @@ cleanup() {
 
 trap 'cleanup' INT TERM EXIT
 
-if [ "${RUN_SCRAPER:-true}" = "true" ]; then
+if [ "$RUN_SCRAPER" = "true" ]; then
+  export JOB_SCRAPER_ASSESSMENT_MODE="$ASSESSMENT_MODE"
   python main.py &
   SCRAPER_PID=$!
 fi
