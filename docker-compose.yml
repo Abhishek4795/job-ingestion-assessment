@@ -16,6 +16,7 @@ services:
     env_file: .env
     environment:
       JOB_SCRAPER_STATE_DIR: /var/lib/job-scraper
+      RUN_SCRAPER: "false"
     volumes:
       - job_scraper_state:/var/lib/job-scraper
     ports:

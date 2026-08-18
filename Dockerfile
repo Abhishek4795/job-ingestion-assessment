@@ -19,8 +19,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 COPY --from=webbuilder /web/dist ./web/dist
 
+RUN chmod +x /app/start.sh
 RUN mkdir -p /var/lib/job-scraper/data
 
 EXPOSE 8765
 
-CMD ["python", "-m", "uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8765"]
+CMD ["/app/start.sh"]
